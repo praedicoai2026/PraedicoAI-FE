@@ -161,6 +161,9 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} {site.name}. {site.title}
           </span>
+          <span>
+            CIN: U62090MP2026PTC088503 · BHASKAR ID: OI-1126-9579ER
+          </span>
           <nav aria-label="Legal">
             {["Privacy", "Terms", "Cookies", "Accessibility"].map((label) => (
               <Link key={label} href={`/${label.toLowerCase()}`}>

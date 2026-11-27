@@ -63,12 +63,12 @@ export default function AboutPage() {
       <Section className="section-lined">
         <SectionHeader
           eyebrow="Professional profile"
-          title="Connect with Priyank Gupta."
+          title="Connect with Sweety Gupta."
           description="View the professional LinkedIn profile for background and career details."
         />
         <a
           className="text-link"
-          href="https://www.linkedin.com/in/priyank-gupta-586764244/"
+          href="https://www.linkedin.com/in/sweety-gupta-307477259/"
           target="_blank"
           rel="noopener noreferrer"
         >

@@ -9,10 +9,12 @@ import {
   HomeServices,
   HomeValueAndWhy,
 } from "@/components/sections/homepage-sections";
+import { IncorporationCertificateModal } from "@/components/sections/incorporation-certificate-modal";
 
 export default function Home() {
   return (
     <>
+      <IncorporationCertificateModal />
       <InteractiveHero />
       <HomePillars />
       <HomePathways />

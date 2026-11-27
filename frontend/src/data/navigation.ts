@@ -20,7 +20,7 @@ export const aboutNavigation: NavigationItem[] = [
 export const socialLinks: SocialLink[] = [
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/priyank-gupta-586764244/",
+    href: "https://www.linkedin.com/in/sweety-gupta-307477259/",
   },
   { label: "YouTube" },
   { label: "Instagram" },
