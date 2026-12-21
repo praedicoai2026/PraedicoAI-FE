@@ -52,7 +52,7 @@ import { app } from "../src/app.js";
 const internalSecret = process.env.AUTH_INTERNAL_SECRET!;
 const admin = {
   id: "admin-id",
-  fullName: "Praedico Admin",
+  fullName: "PraedicoAI Admin",
   email: "admin@example.com",
   accountType: "business",
   role: "admin",
@@ -120,6 +120,50 @@ describe("POST /api/v1/leads", () => {
     });
     expect(createLeadRecord.mock.calls[0][0]).not.toHaveProperty("consent");
     expect(createLeadRecord.mock.calls[0][0]).not.toHaveProperty("website");
+  });
+
+  it.each([
+    ["AI Solutions", "AI Business Solutions", "business", "AI Automation"],
+    ["AI Trainings", "AI Learning", "registration", "Student AI Training"],
+  ] as const)(
+    "accepts a unified %s enquiry and classifies it under %s",
+    async (category, vertical, recordType, selectedFeature) => {
+      const response = await request(app)
+        .post("/api/v1/leads")
+        .set("x-auth-internal-secret", internalSecret)
+        .send({
+          category,
+          selectedFeature,
+          name: "Alex Example",
+          email: "alex@example.com",
+          phone: "+1 555 123 4567",
+          message: "I would like to discuss next steps.",
+          consent: true,
+        });
+
+      expect(response.status).toBe(201);
+      expect(createLeadRecord).toHaveBeenCalledWith(
+        expect.objectContaining({ category, vertical, recordType }),
+      );
+    },
+  );
+
+  it("rejects a unified enquiry feature that does not match its vertical", async () => {
+    const response = await request(app)
+      .post("/api/v1/leads")
+      .set("x-auth-internal-secret", internalSecret)
+      .send({
+        category: "AI Trainings",
+        selectedFeature: "AI Automation",
+        name: "Alex Example",
+        email: "alex@example.com",
+        phone: "+1 555 123 4567",
+        message: "I would like to discuss next steps.",
+        consent: true,
+      });
+
+    expect(response.status).toBe(400);
+    expect(createLeadRecord).not.toHaveBeenCalled();
   });
 
   it("rejects incomplete forms and honeypot submissions", async () => {

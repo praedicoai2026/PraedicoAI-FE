@@ -49,7 +49,7 @@ import { app } from "../src/app.js";
 
 const superAdmin = {
   id: "000000000000000000000001",
-  fullName: "Praedico Super Admin",
+  fullName: "PraedicoAI Super Admin",
   email: "owner@example.com",
   accountType: "business",
   role: "super_admin",

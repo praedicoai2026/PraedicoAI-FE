@@ -10,6 +10,7 @@ import type {
 } from "./lead.schema.js";
 
 const businessCategories = new Set<LeadCategory>([
+  "AI Solutions",
   "AI Business Solutions",
   "AI Consulting",
   "AI Automation",
@@ -18,6 +19,7 @@ const businessCategories = new Set<LeadCategory>([
 ]);
 const applicationCategories = new Set<LeadCategory>(["AI Internships"]);
 const registrationCategories = new Set<LeadCategory>([
+  "AI Trainings",
   "Student AI Training",
   "Professional AI Training",
   "AI Community",

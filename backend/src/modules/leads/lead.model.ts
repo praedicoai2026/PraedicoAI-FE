@@ -36,6 +36,8 @@ const leadSchema = new Schema(
     category: {
       type: String,
       enum: [
+        "AI Solutions",
+        "AI Trainings",
         "AI Business Solutions",
         "AI Consulting",
         "AI Automation",
@@ -72,6 +74,8 @@ const leadSchema = new Schema(
     industry: { type: String, maxlength: 120 },
     businessProblem: { type: String, maxlength: 3000 },
     requiredAISolution: { type: String, maxlength: 2000 },
+    selectedFeature: { type: String, maxlength: 200 },
+    message: { type: String, maxlength: 3000 },
     budgetRange: { type: String, maxlength: 80 },
     preferredContactMethod: {
       type: String,

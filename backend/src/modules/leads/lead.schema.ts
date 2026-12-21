@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 const categories = [
+  "AI Solutions",
+  "AI Trainings",
   "AI Business Solutions",
   "AI Consulting",
   "AI Automation",
@@ -11,6 +13,23 @@ const categories = [
   "Corporate Training",
   "College Partnerships",
   "AI Product Interest",
+  "AI Community",
+  "AI Research Interest",
+] as const;
+
+const solutionFeatures = [
+  "AI Business Solutions",
+  "AI Consulting",
+  "AI Automation",
+  "AI Application Development",
+  "AI Product Interest",
+] as const;
+const trainingFeatures = [
+  "Student AI Training",
+  "Professional AI Training",
+  "AI Internships",
+  "Corporate Training",
+  "College Partnerships",
   "AI Community",
   "AI Research Interest",
 ] as const;
@@ -34,6 +53,31 @@ const commonFields = {
   sourcePath: z.string().trim().max(300).optional(),
   website: z.string().max(200).optional(),
 };
+
+const unifiedLead = z
+  .object({
+    ...commonFields,
+    category: z.enum(["AI Solutions", "AI Trainings"]),
+    selectedFeature: z.enum([...solutionFeatures, ...trainingFeatures]),
+    company: z.string().trim().max(150).optional(),
+    designation: z.string().trim().max(120).optional(),
+    industry: z.string().trim().max(120).optional(),
+    message: requiredText(3000),
+    preferredContactMethod: z.enum(["email", "phone", "whatsapp"]).optional(),
+    budgetRange: z.string().trim().max(80).optional(),
+  })
+  .strict()
+  .refine(
+    ({ category, selectedFeature }) => {
+      const availableFeatures =
+        category === "AI Solutions" ? solutionFeatures : trainingFeatures;
+      return availableFeatures.some((option) => option === selectedFeature);
+    },
+    {
+      path: ["selectedFeature"],
+      message: "Feature does not match the enquiry type.",
+    },
+  );
 
 const businessLead = z
   .object({
@@ -108,7 +152,8 @@ const ecosystemInterestLead = z
   })
   .strict();
 
-export const leadSubmissionSchema = z.discriminatedUnion("category", [
+export const leadSubmissionSchema = z.union([
+  unifiedLead,
   businessLead,
   studentLead,
   professionalLead,
