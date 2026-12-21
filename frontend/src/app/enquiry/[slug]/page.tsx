@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { LeadEnquiryForm } from "@/components/forms/lead-enquiry-form";
+import { UnifiedContactForm } from "@/components/forms/unified-contact-form";
 import { PageHero } from "@/components/sections/shared";
 import { Section } from "@/components/ui/primitives";
 import { getLeadCategoryBySlug, leadCategories } from "@/data/lead-categories";
@@ -43,7 +43,14 @@ export default async function LeadEnquiryPage({
         path={`/enquiry/${item.slug}`}
       />
       <Section className="lead-enquiry-section">
-        <LeadEnquiryForm category={item.category} formKind={item.formKind} />
+        <UnifiedContactForm
+          defaultVertical={
+            item.vertical === "AI Business Solutions"
+              ? "AI Solutions"
+              : "AI Trainings"
+          }
+          defaultFeature={item.category}
+        />
       </Section>
     </>
   );

@@ -23,6 +23,42 @@
   background: var(--card);
   box-shadow: var(--shadow);
 }
+.lead-vertical-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+}
+.lead-vertical-toggle legend {
+  width: 100%;
+  margin-bottom: 9px;
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 750;
+}
+.lead-vertical-toggle button {
+  min-height: 43px;
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lead-vertical-toggle button.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--action-text);
+}
+.lead-vertical-toggle button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  outline-offset: 2px;
+}
 .lead-form-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
